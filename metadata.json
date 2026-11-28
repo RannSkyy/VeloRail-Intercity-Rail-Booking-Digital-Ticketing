@@ -1,0 +1,6 @@
+{
+  "name": "VeloRail — Intercity Rail Booking & Digital Ticketing",
+  "description": "Book intercity express rail tickets, choose seats on interactive carriage maps, manage upcoming trips, and access digital boarding passes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
