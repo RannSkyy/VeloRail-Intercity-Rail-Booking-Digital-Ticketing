@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f2f5f1;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e7ede5;
+  --color-obsidian: #0f1712;
+  --color-obsidian-soft: #1a261f;
+  --color-rail-green: #44a862;
+  --color-rail-mint: #6ee787;
+  --color-rail-deep: #1e6b3a;
+}
+
+@layer base {
+  html {
+    background-color: #f2f5f1;
+    color: #0f1712;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Ticket stub side notches */
+.ticket-notch-left,
+.ticket-notch-right {
+  position: relative;
+}
+
+.ticket-notch-left::before,
+.ticket-notch-right::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: #0f1712;
+  transform: translateY(-50%);
+}
+
+.ticket-notch-left::before {
+  left: -11px;
+}
+
+.ticket-notch-right::after {
+  right: -11px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean custom horizontal scrollbar for date strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
